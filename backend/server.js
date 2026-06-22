@@ -10,7 +10,10 @@ import { createTTSService } from "./services/tts.js";
 const app = express();
 const server = createServer(app);
 const io = new Server(server, {
-  cors: { origin: "http://localhost:5173", methods: ["GET", "POST"] }
+  cors: {
+    origin: process.env.CORS_ORIGIN?.split(",") || ["http://localhost:5173"],
+    methods: ["GET", "POST"]
+  }
 });
 
 app.use(cors());
